@@ -70,6 +70,7 @@ export const TOOLS: Tool[] = [
     gifAlt: "An issue and a PR, the fence CLI run, and the comment the Fence Action posted",
     install: "pip install git+https://github.com/ReviewDebtZero/rd0-fence#subdirectory=packages/rd0-fence",
     repo: `${ORG}/rd0-fence`,
+    site: "https://rd0-fence.netlify.app",
     stat: {
       value: "56.6%",
       label: "of 51,697 agent PRs with a scoped issue have a part Fence flags",
