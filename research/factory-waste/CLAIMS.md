@@ -14,5 +14,6 @@ The script recomputes counts from `snapshot/*.csv.gz`, cross-checks them against
 | Sample composition | `labels/label_sample_200.csv` |
 | `\XX{...}` placeholders (red XX in the PDF) | Not yet measured: need the human labels in `labels/label_sample_200.csv` (see `LABELLING.md`) |
 | Kandukoori 57% not planned | blog post, cited, not reproduced |
+| 13-minute fetch window | `snapshot/snapshot_start.txt` (18:58:56Z) to `snapshot/fetch_end.txt` (19:12:17Z) |
 
 Known placeholders: `h1share`, `kappaUnwanted`, `precPrior`, `precGround`, `ciPrior`, `ciGround`, `newFileShare`, `nTrueDup`.
