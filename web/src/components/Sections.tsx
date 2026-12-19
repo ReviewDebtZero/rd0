@@ -2,6 +2,31 @@ import { AIDEV, ORG, PROBLEM, REPO, SKILL_INSTALL, TOOLS } from "@/data/site";
 import { CopyLine } from "./CopyLine";
 import { Frame, Heading, Panel, Pill, Section } from "./ui";
 
+const TOOL_COLORS: Record<
+  string,
+  { name: string; question: string; stat: string; chip: string }
+> = {
+  jinx: {
+    name: "text-jinx",
+    question: "text-jinx",
+    stat: "border-jinx/60 text-jinx",
+    chip: "border-jinx/50 text-jinx hover:bg-jinx/10",
+  },
+  trellis: {
+    name: "text-trellis",
+    question: "text-trellis",
+    stat: "border-trellis/60 text-trellis",
+    chip: "border-trellis/50 text-trellis hover:bg-trellis/10",
+  },
+  fence: {
+    name: "text-fence",
+    question: "text-fence",
+    stat: "border-fence/60 text-fence",
+    chip: "border-fence/50 text-fence hover:bg-fence/10",
+  },
+};
+
+
 export function Hero() {
   return (
     <section id="top" className="grid-bg border-b border-line">
@@ -31,7 +56,7 @@ export function Hero() {
               href={`#${t.id}`}
               className="border border-line bg-panel px-3 py-2.5 transition-colors hover:border-accent/50"
             >
-              <span className="font-mono text-[15px] font-bold text-accent">{t.name}</span>
+              <span className={`font-mono text-[15px] font-bold ${TOOL_COLORS[t.id].name}`}>{t.name}</span>
               <span className="mt-1 block text-[13.5px] leading-snug text-fg-dim">{t.question}</span>
             </a>
           ))}
@@ -82,18 +107,22 @@ export function Tools() {
             <Frame
               title={
                 <span>
-                  <span className="text-accent">rd0</span>/{t.name.toLowerCase()}
+                  <span className="text-accent">rd0</span>/
+                  <span className={TOOL_COLORS[t.id].name}>{t.name.toLowerCase()}</span>
                 </span>
               }
               right={<span className="text-fg-faint">{t.status}</span>}
             >
               <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                 <div className="min-w-0">
-                  <h3 className="text-2xl font-bold">{t.name}</h3>
-                  <p className="mt-1 text-[17px] text-accent">{t.question}</p>
+                  <h3 className="text-2xl font-bold">
+                    <span className={TOOL_COLORS[t.id].name}>{"■ "}</span>
+                    {t.name}
+                  </h3>
+                  <p className={`mt-1 text-[17px] ${TOOL_COLORS[t.id].question}`}>{t.question}</p>
                   <p className="mt-4 text-[15px] leading-relaxed text-fg-dim">{t.pitch}</p>
-                  <div className="mt-5 border-l-2 border-note/60 pl-4">
-                    <p className="font-mono text-3xl font-bold text-note">{t.stat.value}</p>
+                  <div className={`mt-5 border-l-2 pl-4 ${TOOL_COLORS[t.id].stat}`}>
+                    <p className="font-mono text-3xl font-bold">{t.stat.value}</p>
                     <p className="mt-1 text-[14px] text-fg">{t.stat.label}</p>
                     <p className="mt-2 text-[13px] leading-relaxed text-fg-faint">{t.stat.note}</p>
                   </div>
@@ -102,7 +131,10 @@ export function Tools() {
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2 font-mono text-[13px]">
                     {t.site && (
-                      <a href={t.site} className="border border-accent/50 px-3 py-1 text-accent hover:bg-accent/10">
+                      <a
+                        href={t.site}
+                        className={`border px-3 py-1 ${TOOL_COLORS[t.id].chip}`}
+                      >
                         Website →
                       </a>
                     )}

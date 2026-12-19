@@ -25,6 +25,12 @@
   --color-accent-dim: #073f8f;
   --color-note: #7a5000;
 
+  /* One colour per tool: Jinx is the brand blue, Trellis violet, Fence rose.
+     Same hues as the three debt bars in the logo. */
+  --color-jinx: #0b5fd0;
+  --color-trellis: #6d28d9;
+  --color-fence: #be185d;
+
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
     Consolas, "Liberation Mono", monospace;
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -47,6 +53,10 @@
   --color-accent: #4d9fff;
   --color-accent-dim: #2f86ff;
   --color-note: #ffcc33;
+
+  --color-jinx: #4d9fff;
+  --color-trellis: #a78bfa;
+  --color-fence: #f472b6;
 }
 
 html {
