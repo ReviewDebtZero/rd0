@@ -16,7 +16,7 @@ M.update(snapDate='2026-12-06', snapStart=open(H + '/snapshot/snapshot_start.txt
     nItems=n(len(I) + len(R)), nIssues=n(len(I)), nPRs=n(len(R)), nBotIssues=n(len(bot)), nBotNP=n(len(bnp)),
     pctBotNP=p(len(bnp), len(bot)), nBotNPExp=n(bnp.expires.sum()), nBotNPNoExp=n((~bnp.expires).sum()),
     pctNPExp=p(bnp.expires.sum(), len(bnp)), nAllNP=n((I.reason == 'not_planned').sum()), nDupReason=n((I.reason == 'duplicate').sum()),
-    nMarker=n(bot.workflow.notna().sum()), nCopPR=n(len(cop)), nCopUnm=n(len(cu)), pctCopUnm=p(len(cu), len(cop)),
+    nMarker=n(bot.engine.notna().sum()), nCopPR=n(len(cop)), nCopUnm=n(len(cu)), pctCopUnm=p(len(cu), len(cop)),
     nCopZero=n(cu.zero_diff.fillna(False).astype(bool).sum()), nCopWip=n(cu.wip.sum()),
     nCopZeroOrWip=n((cu.zero_diff.fillna(False).astype(bool) | cu.wip).sum()),
     nTask=n(len(task)), nTaskOnlyUnm=n(len(tu)), pctTaskOnlyUnm=p(len(tu), len(task)))
