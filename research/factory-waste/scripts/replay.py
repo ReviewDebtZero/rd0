@@ -99,5 +99,8 @@ for nm,lo,hi in [('30d before',cut-pd.Timedelta(days=30),cut),('30d after',cut,c
 lab=bot[bot.reason.isin(['not_planned','duplicate','completed'])]
 fl=lab[(lab.jinx_cos>=0.7)|lab.prior_fail|lab.ungrounded.fillna(False)]
 samp=pd.concat([fl.sample(min(150,len(fl)),random_state=0),lab.drop(fl.index).sample(50,random_state=0)])
-samp[['number','title','gen','reason','jinx_cos','prior_fail','ungrounded']].assign(url=lambda x:'https://github.com/github/gh-aw/issues/'+x.number.astype(str)).to_csv(ROOT+'/labels/label_sample_200.csv',index=False)
-P('label sample written',len(samp))
+LS=ROOT+'/labels/label_sample_200.csv'
+if os.path.exists(LS): P('label sample exists, not overwritten:',LS)
+else:
+    samp[['number','title','gen','reason','jinx_cos','prior_fail','ungrounded']].assign(url=lambda x:'https://github.com/github/gh-aw/issues/'+x.number.astype(str)).to_csv(LS,index=False)
+    P('label sample written',len(samp))
