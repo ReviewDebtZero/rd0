@@ -1,5 +1,6 @@
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs(os.environ.get('FW_DATA',ROOT+'/data/'),exist_ok=True)
 import json, os, sys, time, urllib.request, datetime as dt
 TOK=os.environ['GH_TOKEN']; OUT=open(os.environ.get('FW_DATA',ROOT+'/data/')+'unmerged_prs.jsonl','w')
 Q="""query($q:String!,$c:String){search(query:$q,type:ISSUE,first:100,after:$c){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{number createdAt closedAt isDraft additions deletions changedFiles title author{login} closingIssuesReferences(first:5){nodes{number}} reviews(first:1){totalCount} commits{totalCount}}}} rateLimit{remaining}}"""

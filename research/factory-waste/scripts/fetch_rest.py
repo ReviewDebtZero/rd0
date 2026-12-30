@@ -1,5 +1,6 @@
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs(os.environ.get('FW_DATA',ROOT+'/data/'),exist_ok=True)
 import json, os, sys, time, urllib.request
 TOK=os.environ['GH_TOKEN']; OUT=os.environ.get('FW_DATA',ROOT+'/data/')+'issues_rest.jsonl'
 f=open(OUT,'w'); url='https://api.github.com/repos/github/gh-aw/issues?state=all&per_page=100&sort=created&direction=asc'; n=0
