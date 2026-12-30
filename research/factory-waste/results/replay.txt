@@ -1,0 +1,55 @@
+progress 0 45135
+progress 10000 45135
+progress 20000 45135
+progress 30000 45135
+progress 40000 45135
+
+== bot/workflow-filed issues: labelled n=41690 waste(not_planned+duplicate)=29976 (71.90%) duplicate=21
+title exact (normalized)           flagged= 21661 precision=0.7304 recall=0.5278
+title ratio>=0.9                   flagged= 22419 precision=0.7252 recall=0.5424
+jinx-issue cosine>=0.5             flagged= 32654 precision=0.7639 recall=0.8322
+jinx-issue cosine>=0.6             flagged= 29137 precision=0.7708 recall=0.7492
+jinx-issue cosine>=0.7             flagged= 25203 precision=0.7624 recall=0.6410
+jinx-issue cosine>=0.8             flagged= 21023 precision=0.7367 recall=0.5166
+jinx-issue cosine>=0.9             flagged= 16653 precision=0.6931 recall=0.3850
+prior-failure link                 flagged=  1151 precision=0.6299 recall=0.0242
+ungrounded paths (>=50% missing)   flagged=   822 precision=0.6740 recall=0.0185
+any(jinx>=0.7, prior_fail, ungrounded) flagged= 26608 precision=0.7541 recall=0.6694
+baseline: shortest 20% body        flagged=  8337 precision=0.3951 recall=0.1099
+AUROC body_len (shorter=waste) = 0.3699 CI95=[0.3629,0.3770]
+AUROC jinx_cos = 0.5233 CI95=[0.5168,0.5299]
+
+== bot-filed task issues (linked to >=1 PR): labelled n=3933 waste(not_planned+duplicate)=1647 (41.88%) duplicate=7
+title exact (normalized)           flagged=   944 precision=0.3824 recall=0.2192
+title ratio>=0.9                   flagged=  1099 precision=0.4086 recall=0.2726
+jinx-issue cosine>=0.5             flagged=  1718 precision=0.4418 recall=0.4608
+jinx-issue cosine>=0.6             flagged=  1136 precision=0.4401 recall=0.3036
+jinx-issue cosine>=0.7             flagged=   718 precision=0.4554 recall=0.1985
+jinx-issue cosine>=0.8             flagged=   467 precision=0.4561 recall=0.1293
+jinx-issue cosine>=0.9             flagged=   287 precision=0.4321 recall=0.0753
+prior-failure link                 flagged=   448 precision=0.5513 recall=0.1500
+ungrounded paths (>=50% missing)   flagged=   201 precision=0.6667 recall=0.0814
+any(jinx>=0.7, prior_fail, ungrounded) flagged=  1210 precision=0.4959 recall=0.3643
+baseline: shortest 20% body        flagged=   784 precision=0.5663 recall=0.2696
+AUROC body_len (shorter=waste) = 0.6068 CI95=[0.5879,0.6253]
+AUROC jinx_cos = 0.5291 CI95=[0.5112,0.5469]
+
+== bot-filed issues without expires marker: labelled n=8448 waste(not_planned+duplicate)=2284 (27.04%) duplicate=6
+title exact (normalized)           flagged=  4827 precision=0.1999 recall=0.4225
+title ratio>=0.9                   flagged=  5082 precision=0.2129 recall=0.4737
+jinx-issue cosine>=0.5             flagged=  6200 precision=0.2189 recall=0.5941
+jinx-issue cosine>=0.6             flagged=  5571 precision=0.1951 recall=0.4759
+jinx-issue cosine>=0.7             flagged=  5163 precision=0.1739 recall=0.3932
+jinx-issue cosine>=0.8             flagged=  4929 precision=0.1619 recall=0.3494
+jinx-issue cosine>=0.9             flagged=  4669 precision=0.1465 recall=0.2995
+prior-failure link                 flagged=   237 precision=0.4726 recall=0.0490
+ungrounded paths (>=50% missing)   flagged=   266 precision=0.5301 recall=0.0617
+any(jinx>=0.7, prior_fail, ungrounded) flagged=  5577 precision=0.1985 recall=0.4847
+baseline: shortest 20% body        flagged=  1674 precision=0.2509 recall=0.1839
+AUROC body_len (shorter=waste) = 0.3408 CI95=[0.3255,0.3553]
+AUROC jinx_cos = 0.3600 CI95=[0.3452,0.3729]
+before #32655: bot issues=10512 with run id=9772 within-run same-title dup issues=14 (0.143%) | cross-run title-exact=3229 (30.72%) | duplicate-closed=6 | jinx>=0.7 42.53%
+after #32655: bot issues=31437 with run id=30589 within-run same-title dup issues=78 (0.255%) | cross-run title-exact=18564 (59.05%) | duplicate-closed=15 | jinx>=0.7 66.55%
+30d before: bot issues=2330 within-run dup=2 (0.091%) cross-run title-exact 40.94%
+30d after: bot issues=2848 within-run dup=23 (0.858%) cross-run title-exact 52.53%
+label sample written 200

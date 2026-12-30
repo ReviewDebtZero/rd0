@@ -1,0 +1,99 @@
+issues with duplicate label 0 | by reason
+Series([], )
+labels top 25 among bot not_planned
+agentic-workflows        15028
+automation                9631
+testing                   4825
+cookie                    3569
+cascade-suspected         3166
+code-quality              1261
+ai-generated              1033
+task-mining                971
+improvement                890
+documentation              866
+quick-win                  752
+squad:plan                 630
+observability              566
+automated-analysis         493
+security                   476
+report                     465
+automated                  452
+refactoring                449
+contribution-report        429
+backlog:smoke-tests        428
+bug                        423
+pr-triage-report           393
+plan                       368
+dependencies               313
+workflow-optimization      223
+
+bot issues: expires x report_like x reason
+reason               completed  duplicate  not_planned  open
+expires report_like                                         
+False   False             3936          3         1403    41
+        True              2228          3          875    60
+True    False             2974         15         4366    44
+        True              2576          0        23311   114
+
+bot task issues (has PR) reason by engine
+reason   completed  duplicate  not_planned  open
+engine                                          
+claude           8          0            7     0
+codex            2          0            8     0
+copilot         86          0          126     0
+none          2190          7         1499    18
+
+Copilot PRs by source issue generator (top 30)
+status                                                     closed_unmerged  merged      n  unmerged%
+src_gen                                                                                             
+no linked issue                                                       1959   11462  13421      14.60
+human-filed issue                                                      341     785   1126      30.28
+wf:🔬 Deep Report                                                        91     272    363      25.07
+wf:Plan Command                                                        312       9    321      97.20
+bot:github-actions[bot]:aw                                             108     154    262      41.22
+wf:🔍 [aw                                                                77      79    156      49.36
+wf:🛡️ Daily Container Image Security Scan                               48      44     92      52.17
+wf:🧌 LintMonster                                                        52      40     92      56.52
+wf:🤖 ESLint Refiner                                                      6      83     89       6.74
+wf:AW Essential Issue Clustering                                        20      54     74      27.03
+wf:Discussion Task Miner - Code Quality Improvement Agent               73       0     73     100.00
+wf:DeepReport - Intelligence Gathering Agent                            64       1     65      98.46
+wf:🤖 Sergo - Serena Go Expert                                            6      53     59      10.17
+wf:📋 Daily SPDD Spec Planner                                            21      34     55      38.18
+wf:📊 Static Analysis Report                                             13      37     50      26.00
+bot:github-actions[bot]:Code Quality                                     7      41     48      14.58
+bot:github-actions[bot]:agentics                                        46       1     47      97.87
+wf:🔬 DeepReport - Intelligence Gathering Agent                          43       0     43     100.00
+wf:🔢 CLI Version Checker                                                17      25     42      40.48
+wf:🔧 Semantic Function Refactoring                                      11      30     41      26.83
+wf:[aw                                                                  41       0     41     100.00
+wf:🔍 Duplicate Code Detector                                            14      25     39      35.90
+wf:CLI Version Checker                                                  36       3     39      92.31
+wf:🌍 GEO Optimizer Daily Audit                                          33       4     37      89.19
+wf:🧪 Daily Testify Uber Super Expert                                     6      31     37      16.22
+wf:🔬 Daily Formal Spec Verifier                                         14      22     36      38.89
+wf:🛡️ Sighthound Security Scan                                           4      31     35      11.43
+wf:UK AI Operational Resilience                                          4      31     35      11.43
+wf:✅ CLI Consistency Checker                                             6      27     33      18.18
+wf:Duplicate Code Detector                                              29       3     32      90.62
+
+Copilot closed-unmerged: zero-diff 1011 WIP 1022 zero-diff OR WIP 1326 both 707
+Copilot PR monthly: n, unmerged%
+            n      u
+m                   
+2025-08    30  23.33
+2025-09   330  33.33
+2025-10  1016  23.33
+2025-11   947  20.49
+2025-12  1525  23.74
+2026-01  2094  32.09
+2026-02  1486  27.66
+2026-03  1097  16.13
+2026-04  1459  21.45
+2026-05  1690  19.64
+2026-06  1522  19.05
+2026-07  1484  24.19
+2026-08  1722  19.16
+2026-09   557  22.80
+2026-10   599  15.69
+2026-11   371  10.51
